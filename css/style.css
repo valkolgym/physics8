@@ -1,0 +1,20 @@
+:root{--ink:#16263f;--bg:#f3f7fb;--card:#fff;--blue:#1d5fd1;--sun:#ffc83d;--ok:#16794a;--bad:#b3352b;--line:#d5e0ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--card);border-bottom:4px solid var(--sun);padding:10px 4%;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+a{color:var(--blue)}header a{font-weight:700;text-decoration:none}
+main{max-width:860px;margin:auto;padding:24px 16px}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;margin:.3em 0}h2{margin-top:2em;border-bottom:2px solid var(--line)}
+section,.card{scroll-margin-top:12px}.card,.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.card.done{border-left:8px solid var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.grid .card{margin:0}
+button,.btn,select,input[type=text]{font:inherit;padding:8px 14px;border-radius:8px;border:2px solid var(--blue);background:var(--card);color:var(--ink)}
+button,.btn{cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-block}
+button:disabled,.btn.off{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--sun)}
+nav.row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.menu{position:relative}.menu div{position:absolute;right:0;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;width:min(80vw,320px)}.menu div a{display:block;padding:4px}
+.formula{font-size:1.5rem;text-align:center;background:#fff6da;border-radius:8px;padding:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+figure{margin:14px 0}figcaption{font-size:.9rem;color:#4a5a73}canvas,img,svg{max-width:100%;height:auto}
+label.opt{display:block;padding:4px 0}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+progress{width:100%;height:14px;accent-color:var(--ok)}

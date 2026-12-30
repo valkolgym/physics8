@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Шаблон теми | Фізика 8</title><link rel="stylesheet" href="../css/style.css"></head>
+<body data-root="../"><header></header><main>
+<nav class="row topnav"></nav>
+<h1>Назва теми (шаблон)</h1>
+<p>Короткий вступ. Тексти й тестові запитання на цій сторінці є зразками оформлення.</p>
+<div class="card"><h3>Навчальна мета</h3><p>Мета теми.</p><h3>Очікувані результати</h3><ul><li>Учень пояснює…</li></ul><h3>Основні питання</h3><ul><li>Питання теми</li></ul></div>
+<nav class="row"><a href="#theory">Теорія</a><a href="#model">Модель</a><a href="#examples">Задачі</a><a href="#tasks">Завдання</a><a href="#test">Тест</a></nav>
+
+<section id="theory"><h2>Теоретичний матеріал</h2><h3>Поняття</h3><p><b>Основне поняття</b> і його пояснення.</p>
+<p class="formula">v = s / t</p><p>v — швидкість (м/с), s — шлях (м), t — час (с).</p>
+<div class="scroll"><table><tr><th>Величина</th><th>Позначення</th><th>Одиниця SI</th></tr><tr><td>Швидкість</td><td>v</td><td>м/с</td></tr></table></div>
+<h3>Приклад із життя</h3><p>Спідометр показує швидкість автомобіля.</p></section>
+
+<section id="model"><h2>Інтерактивна модель</h2><div class="card"><label>Швидкість: <input type="range" id="v" min="0" max="10" value="3"> <output id="vo"></output></label>
+<figure><canvas id="c" width="600" height="80"></canvas><figcaption>Зразок моделі: що більша швидкість, то далі кулька переміщується за той самий час.</figcaption></figure></div></section>
+
+<section id="examples"><h2>Приклади розв’язування задач</h2><div class="card solution"><p><b>Умова.</b> Велосипедист проїхав 1,2 км за 4 хв. Визначте його швидкість, вважаючи рух рівномірним.</p><ol>
+<li><b>Дано:</b> s = 1,2 км; t = 4 хв.</li><li><b>Знайти:</b> v.</li><li><b>SI:</b> s = 1200 м; t = 240 с.</li><li><b>Формула:</b> v = s / t.</li><li><b>Розв’язання:</b> v = 1200 м / 240 с = 5 м/с.</li><li><b>Відповідь:</b> 5 м/с.</li></ol></div></section>
+
+<section id="tasks"><h2>Самостійна робота</h2><div class="card"><p><b>Середній рівень.</b> Пішохід рухається зі швидкістю 1,5 м/с. Який шлях він пройде за 20 с?</p><details><summary>Підказка</summary>s = v · t</details><details><summary>Відповідь</summary>30 м</details></div></section>
+
+<section id="test"><h2>Тест</h2><div id="quiz"></div></section>
+<p><button id="mark"></button></p><nav class="row topnav"></nav>
+</main>
+<script>
+window.TOPIC={id:"template",quiz:[
+{type:"one",q:"Яка одиниця швидкості в SI?",options:["м/с","км","с"],answer:0,why:"Шлях у метрах ділимо на час у секундах.",topic:"одиниці"},
+{type:"many",q:"Які з цих одиниць є одиницями швидкості?",options:["м/с","км/год","кг","с"],answer:[0,1],why:"Швидкість — це відношення шляху до часу.",topic:"одиниці"},
+{type:"match",q:"Установіть відповідність.",pairs:[["Шлях","м"],["Час","с"],["Швидкість","м/с"]],why:"Це одиниці SI.",topic:"одиниці"},
+{type:"order",q:"Пронумеруйте етапи розв’язування задачі.",items:["Записати «Дано»","Записати формулу","Виконати обчислення","Записати відповідь"],why:"Спочатку дані, потім формула, обчислення та відповідь.",topic:"алгоритм"},
+{type:"number",q:"Тіло проходить 100 м за 20 с рівномірно. Яка його швидкість?",answer:5,unit:"м/с",why:"v = 100 : 20 = 5 м/с.",topic:"формула швидкості"}
+]};
+</script>
+<script src="../js/topics.js"></script><script src="../js/app.js"></script>
+<script>
+(function(){const c=document.getElementById('c'),g=c.getContext('2d'),v=document.getElementById('v'),o=document.getElementById('vo');let x=20,last=0;
+(function draw(now=0){const dt=Math.min((now-last)/1000,.05);last=now;x=20+(x-20+v.value*40*dt)%560;o.textContent=v.value+' м/с';
+g.clearRect(0,0,600,80);g.fillStyle='#d5e0ee';g.fillRect(0,56,600,4);g.fillStyle='#1d5fd1';g.beginPath();g.arc(x,40,16,0,7);g.fill();requestAnimationFrame(draw)})();})();
+</script></body></html>
