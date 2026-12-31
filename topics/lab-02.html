@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лабораторна робота № 2 | Фізика 8</title><link rel="stylesheet" href="../css/style.css">
+<style>svg{display:block;width:100%;font-size:16px}svg .b{fill:#d5e0ee;stroke:#16263f;stroke-width:2}svg .f{stroke:#b3352b;stroke-width:4;fill:none}.hit{animation:hit 1.4s infinite}@keyframes hit{50%{transform:translateY(16px)}}@media(prefers-reduced-motion:reduce){.hit{animation:none}}details{margin:6px 0}td input{width:4.6em;font:inherit;padding:4px}td input.ok{border:2px solid #16794a}td input.bad{border:2px solid #b3352b}textarea{width:100%;font:inherit}input[type=range]{width:100%}@media print{header,nav,button{display:none}}</style></head>
+<body data-root="../"><header></header><main>
+<nav class="row topnav"></nav>
+<h1>Лабораторна робота № 2</h1><p><b>Тема:</b> визначення ККД похилої площини.</p><p><b>Мета:</b> переконатися, що корисна робота менша за повну, і визначити ККД.</p><p><b>Обладнання (віртуальне):</b> похила площина (лінійка на штативі), мірна стрічка, динамометр, брусок, три однакові тягарці.</p>
+<div class="card"><h3>Підготовка</h3><details><summary>Як визначити ККД?</summary>η = Aкор / Aповна · 100 % = Ph / (Fl) · 100 %.</details><details><summary>Чому ККД менший за 100 %?</summary>Частина роботи витрачається на подолання тертя.</details><details><summary>Ціна поділки приладів?</summary>Динамометра — 0,1 Н, вертикальної стрічки — 5 см.</details><p>У справжньому досліді тягніть брусок рівномірно, тримайте динамометр паралельно площині та не допускайте падіння тягарців.</p></div>
+<h2>Експеримент</h2><p>Досліди 1–4 — за порядком. Т1–Т3 — творче завдання: кут нахилу інший.</p><nav class="row" id="tabs"></nav>
+<div class="card"><p id="task"></p><nav class="row"><button data-m="body">Зважити брусок із тягарцями</button><button data-m="one">Зважити один тягарець</button><button data-m="pull">Тягнути вгору</button></nav><figure><svg id="stand" viewBox="0 0 500 320"></svg><figcaption>Довжина площини l = 80 см. Висоту визначте за вертикальною стрічкою, силу — за шкалою динамометра.</figcaption></figure></div>
+<h2>Таблиця результатів</h2><p>Для творчих дослідів беріть брусок з одним тягарцем.</p><div class="scroll"><table id="tab"></table></div><p><button id="check">Перевірити таблицю</button> <span id="res" role="status"></span></p>
+<h2>Висновок</h2><p>Порівняйте F і P. Чи залежить ККД від ваги тіла? Як він залежить від кута нахилу і чому?</p><textarea id="concl" rows="5" aria-label="Висновок"></textarea>
+<details><summary>Порівняти зі зразком (спочатку напишіть свій)</summary>F менша за P, тобто є виграш у силі. За незмінного кута ККД приблизно однаковий для різної ваги (невеликі відмінності — похибка). Зі збільшенням кута ККД зростає: притискання бруска до площини і тертя стають меншими відносно корисної дії.</details>
+<p><button onclick="print()">Надрукувати звіт</button> <button id="mark"></button></p><div id="quiz" hidden></div><nav class="row topnav"></nav></main>
+<script>window.TOPIC={id:'lab-02',quiz:[]}</script><script src="../js/topics.js"></script><script src="../js/app.js"></script>
+<script>
+(function(){const $=i=>document.getElementById(i);
+const E=[[0,40],[1,40],[2,40],[3,40],[1,20],[1,30],[1,50]],name=i=>i<4?i+1:'Т'+(i-3);
+let cur=0,mode='body',p=0,id,data={v:{},text:''};
+try{data=JSON.parse(localStorage.getItem('fizyka8-lab2'))||data}catch(e){}
+const keep=()=>{try{localStorage.setItem('fizyka8-lab2',JSON.stringify(data))}catch(e){}};
+// показ динамометра: брусок 1,2 Н, тягарець 1 Н, коефіцієнт тертя 0,3
+function truth(i){const [n,h]=E[i],P=(12+10*n)/10,s=h/80,F=Math.round(P*(s+.3*Math.sqrt(1-s*s))*10)/10,A=P*h/100,B=F*.8;return [P,h/100,A,F,.8,B,P/F,A/B*100]}
+function draw(){const [n,h]=E[cur],t=truth(cur),R=mode==='one'?1:mode==='body'?t[0]:t[3],H=h*3.6,W=Math.sqrt(6400-h*h)*3.6,a=-Math.atan2(H,W)*180/Math.PI;
+ let g=`<path stroke="#16263f" stroke-width="3" d="M20 220H470M${60+W} 220V20"/>`;
+ for(let k=0;k<=55;k+=5)g+=`<path stroke="#16263f" d="M${60+W} ${220-k*3.6}h8"/>`+(k%10?'':`<text font-size="11" x="${72+W}" y="${224-k*3.6}">${k} см</text>`);
+ const weights=k=>Array.from({length:k},(_,i)=>`<rect x="${6+i*17}" y="-40" width="14" height="14" fill="#ffc83d" stroke="#16263f"/>`).join('');
+ const block=`<rect class="b" y="-26" width="60" height="24"/>`+weights(n);
+ g+=`<path stroke="#a0713c" stroke-width="7" d="M60 222L${60+W} ${220-H}"/>`;
+ if(mode==='pull'){const s=20+p*120;g+=`<g transform="translate(60 220) rotate(${a})"><g transform="translate(${s} 0)">${block}<path class="f" d="M60 -14h35"/><rect x="95" y="-22" width="40" height="16" fill="#fff" stroke="#16263f"/></g></g>`}
+ else g+=`<path class="f" d="M110 20V60"/><g transform="translate(80 100)">${mode==='one'?'<rect x="23" y="-40" width="14" height="14" fill="#ffc83d" stroke="#16263f"/><path stroke="#16263f" d="M30 -40v0"/>':block}</g>`;
+ g+='<text x="20" y="262">Динамометр, Н</text><path stroke="#16263f" d="M30 285H480"/>';
+ for(let k=0;k<=50;k++){const x=30+k*9;g+=`<path stroke="#16263f" d="M${x} 285v${k%10?(k%5?5:8):12}"/>`+(k%10?'':`<text x="${x}" y="312" text-anchor="middle" font-size="12">${k/10}</text>`)}
+ g+=`<path fill="#b3352b" d="M${30+R*90} 285l-6-16h12Z"/>`;$('stand').innerHTML=g}
+function open(i){cancelAnimationFrame(id);cur=i;p=0;mode='body';const [n,h]=E[i];$('task').textContent=`Дослід ${name(i)}: брусок і тягарців на ньому — ${n}.`;[...$('tabs').children].forEach((b,k)=>{b.style.opacity=k===i?1:.55;b.setAttribute('aria-pressed',k===i)});draw()}
+E.forEach((e,i)=>{const b=document.createElement('button');b.textContent=name(i);b.onclick=()=>open(i);$('tabs').append(b)});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{cancelAnimationFrame(id);mode=b.dataset.m;p=0;draw();if(mode!=='pull')return;let s;const step=now=>{s??=now;p=Math.min((now-s)/2500,1);draw();if(p<1)id=requestAnimationFrame(step)};id=requestAnimationFrame(step)});
+$('tab').innerHTML='<tr>'+['№','P, Н','h, м','Aкор, Дж','F, Н','l, м','Aповна, Дж','P/F','η, %'].map(x=>`<th>${x}</th>`).join('')+'</tr>'+E.map((e,i)=>`<tr><td>${name(i)}</td>`+[0,1,2,3,4,5,6,7].map(k=>`<td><input inputmode="decimal" data-r="${i}" data-k="${k}" aria-label="Дослід ${name(i)}, стовпець ${k+1}"></td>`).join('')+'</tr>').join('');
+const cells=[...$('tab').querySelectorAll('input')],key=x=>x.dataset.r+'-'+x.dataset.k;
+cells.forEach(x=>{x.value=data.v[key(x)]||'';x.oninput=()=>{data.v[key(x)]=x.value;x.className='';keep()}});
+$('check').onclick=()=>{let all=0,good=0;cells.forEach(x=>{const v=x.value.trim().replace(',','.');x.className='';if(!v)return;const k=+x.dataset.k,tol=k===7?.6:k===6?.011:k===2||k===5?.006:.001,ok=Math.abs(v-truth(+x.dataset.r)[k])<=tol;x.className=ok?'ok':'bad';all++;if(ok)good++});$('res').textContent=all?`Правильно ${good} із ${all} заповнених.`:'Спочатку заповніть таблицю.'};
+$('concl').value=data.text;$('concl').oninput=e=>{data.text=e.target.value;keep()};open(0)})();
+</script></body></html>
