@@ -6,15 +6,18 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 const save=(id,patch)=>{const d=load();d[id]=Object.assign({},d[id],patch);mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const num=t=>t.lab?"":`Тема ${T.filter(x=>!x.lab).indexOf(t)+1}. `;
-const links=T.map(t=>`<a href="${root+t.file}">${num(t)}${t.title}</a>`).join('')||'Теми ще не додані.';
+const group=(sec,render)=>T.filter(t=>t.section===sec.id).map(render).join('');
+const links=window.SECTIONS.map(s=>`<p><b>${s.title}</b></p>`+(group(s,t=>`<a href="${root+t.file}">${num(t)}${t.title}</a>`)||'<small>Теми ще не додані.</small>')).join('');
 $('header').innerHTML=`<a href="${root}index.html">⚛️ Фізика. 8 клас НУШ</a><details class="menu"><summary>Усі теми</summary><div>${links}</div></details>`;
 
 const list=$('#list');
 if(list){
  const d=load(), done=T.filter(t=>d[t.id]?.done).length;
  $('#progress').innerHTML=`<p>Опрацьовано тем: <b>${done} із ${T.length}</b></p><progress max="${T.length||1}" value="${done}"></progress>`;
- list.innerHTML=T.map((t,i)=>{const s=d[t.id]||{};return `<article class="card ${s.done?'done':''}"><h3>${num(t)}${t.title}</h3><p>${t.about}</p><p>${s.done?'✅ Опрацьовано':s.visited?'👀 Відвідано':'Ще не відкривали'}${s.last!=null?`<br>Останній тест: ${s.last}% (${s.date})<br>Найкращий: ${s.best}%`:''}</p><a class="btn" href="${t.file}">Відкрити тему</a></article>`}).join('')
- ||'<div class="card">Тут з’являться теми, щойно буде додано перші навчальні матеріали. Поки що можна переглянути <a href="topics/template.html">шаблон сторінки теми</a>.</div>';
+ const card=t=>{const s=d[t.id]||{};return `<article class="card ${s.done?'done':''}"><h3>${num(t)}${t.title}</h3><p>${t.about}</p><p>${s.done?'✅ Опрацьовано':s.visited?'👀 Відвідано':'Ще не відкривали'}${s.last!=null?`<br>Останній тест: ${s.last}% (${s.date})<br>Найкращий: ${s.best}%`:''}</p><a class="btn" href="${t.file}">Відкрити</a></article>`};
+ list.className='';
+ list.innerHTML=window.SECTIONS.map(sec=>{const all=T.filter(t=>t.section===sec.id),ok=all.filter(t=>d[t.id]?.done).length;
+  return `<section><h2>${sec.title}</h2>`+(all.length?`<p>Опрацьовано: ${ok} із ${all.length}</p><div class="grid">${group(sec,card)}</div>`:'<div class="card">Теми цього розділу з’являться згодом.</div>')+'</section>'}).join('');
 }
 if(!page)return;
 save(page.id,{visited:true});
